@@ -8,7 +8,8 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app'; //inicializar firebase
-import { getFirestore, provideFirestore } from '@angular/fire/firestore' //funções para o firestore
+import { getFirestore, provideFirestore } from '@angular/fire/firestore'; //funções para o firestore
+import { provideAuth, getAuth } from '@angular/fire/auth';
 
 import { environment } from '../environments/environment';
 
@@ -17,7 +18,8 @@ import { environment } from '../environments/environment';
   imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule],
   providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
   provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
-  provideFirestore(() => getFirestore())
+  provideFirestore(() => getFirestore()),
+  provideAuth(() => getAuth())
   ],
   bootstrap: [AppComponent],
 })
